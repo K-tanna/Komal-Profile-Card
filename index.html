@@ -1,0 +1,207 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3ef">
+  <meta name="description" content="Komal Tanna — AI/GenAI Engineer building practical AI systems.">
+  <title>Komal Tanna — AI/GenAI Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f3ef;
+      --card: #fffefa;
+      --ink: #18201e;
+      --muted: #69716d;
+      --line: #e6e8e1;
+      --accent: #326c58;
+      --accent-soft: #eaf2ec;
+      --shadow: 0 28px 80px rgba(31, 43, 36, .11), 0 3px 12px rgba(31, 43, 36, .04);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #121715;
+      --card: #1b211e;
+      --ink: #eef2ed;
+      --muted: #a3ada6;
+      --line: #303a34;
+      --accent: #a3d2b5;
+      --accent-soft: #26382e;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .34), 0 3px 12px rgba(0, 0, 0, .15);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(18px, 5vw, 56px);
+      background:
+        radial-gradient(ellipse at 15% 12%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 36rem),
+        var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    .shell { width: min(100%, 920px); }
+    .topline {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 4px 16px; color: var(--muted); font-size: .76rem;
+      letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+    }
+    .topline-label { display: flex; align-items: center; gap: 10px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #62a77c; box-shadow: 0 0 0 4px color-mix(in srgb, #62a77c 16%, transparent); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 42px;
+      padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--card); color: var(--ink); font: inherit; font-size: .8rem;
+      font-weight: 650; cursor: pointer; transition: border-color .2s, transform .2s, background .25s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .card {
+      position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr);
+      border: 1px solid color-mix(in srgb, var(--line) 82%, transparent); border-radius: 28px;
+      background: var(--card); box-shadow: var(--shadow); transition: background-color .25s ease, border-color .25s ease;
+    }
+    .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--accent); }
+    .main { padding: clamp(30px, 6vw, 64px); }
+    .eyebrow { margin: 0 0 18px; color: var(--accent); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+    h1 { margin: 0; font-size: clamp(2.65rem, 7.2vw, 5.1rem); line-height: .98; letter-spacing: -.065em; font-weight: 750; }
+    .role { margin: 18px 0 0; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.22rem); font-weight: 550; }
+    .intro { max-width: 49ch; margin: 28px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px;
+      padding: 0 17px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
+      font-size: .88rem; font-weight: 700; transition: transform .2s, border-color .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .button.primary { background: var(--ink); border-color: var(--ink); color: var(--card); }
+    .button.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .button svg { width: 16px; height: 16px; }
+    .side {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
+      padding: clamp(28px, 5vw, 48px); border-left: 1px solid var(--line);
+      background: color-mix(in srgb, var(--accent-soft) 48%, var(--card));
+    }
+    .monogram {
+      width: 86px; height: 86px; display: grid; place-items: center;
+      border-radius: 24px; background: var(--accent); color: #fff;
+      font-size: 1.65rem; font-weight: 750; letter-spacing: -.07em;
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+    .section-label { margin: 0 0 16px; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill {
+      padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
+      border-radius: 999px; background: var(--card); color: var(--ink); font-size: .83rem; font-weight: 650;
+    }
+    .location { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .84rem; }
+    .location svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
+    .footer { display: flex; justify-content: space-between; gap: 16px; margin: 17px 4px 0; color: var(--muted); font-size: .76rem; }
+    .footer a { text-decoration-color: color-mix(in srgb, var(--muted) 45%, transparent); text-underline-offset: 3px; }
+    @media (max-width: 680px) {
+      body { padding: 22px 16px; }
+      .topline { margin-inline: 2px; font-size: .66rem; letter-spacing: .1em; }
+      .theme-toggle { min-height: 40px; padding-inline: 11px; }
+      .card { grid-template-columns: 1fr; border-radius: 22px; }
+      .main { padding: 34px 27px 30px; }
+      .side { border-left: 0; border-top: 1px solid var(--line); padding: 25px 27px 30px; gap: 28px; }
+      .monogram { width: 66px; height: 66px; border-radius: 19px; font-size: 1.35rem; }
+      .intro { margin-top: 22px; }
+      .actions { margin-top: 26px; }
+      .button { flex: 1 1 auto; }
+      .footer { flex-direction: column; gap: 8px; }
+    }
+    @media (max-width: 380px) {
+      .topline-label { max-width: 175px; line-height: 1.5; }
+      .theme-toggle { gap: 6px; font-size: .73rem; }
+      .main { padding-inline: 22px; }
+      .side { padding-inline: 22px; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline">
+      <div class="topline-label"><span class="status-dot" aria-hidden="true"></span><span>Open to AI/GenAI opportunities</span></div>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <span id="themeText">Light mode</span>
+      </button>
+    </div>
+
+    <article class="card" aria-labelledby="profileName">
+      <section class="main">
+        <p class="eyebrow">Personal profile</p>
+        <h1 id="profileName">Komal<br>Tanna</h1>
+        <p class="role">AI/GenAI Engineer</p>
+        <p class="intro">I build practical AI products and the systems behind them, from RAG pipelines and agentic backends to production-ready applications.</p>
+        <div class="actions">
+          <a class="button primary" href="https://komaltanna.vercel.app/" target="_blank" rel="noopener noreferrer">
+            View portfolio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
+          </a>
+          <a class="button" href="mailto:tannakomal06@gmail.com">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg></a>
+        </div>
+      </section>
+      <aside class="side" aria-label="Profile details">
+        <div class="monogram" aria-hidden="true">KT</div>
+        <section aria-labelledby="skillsTitle">
+          <h2 class="section-label" id="skillsTitle">Core strengths</h2>
+          <div class="skills"><span class="skill">Python</span><span class="skill">FastAPI</span><span class="skill">RAG systems</span></div>
+        </section>
+        <div class="location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <span>Ahmedabad, India</span>
+        </div>
+      </aside>
+    </article>
+    <div class="footer"><span>Building useful things with AI.</span><a href="https://komaltanna.vercel.app/" target="_blank" rel="noopener noreferrer">komaltanna.vercel.app ↗</a></div>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const label = document.getElementById('themeText');
+      const icon = document.getElementById('themeIcon');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const storageKey = 'komal-profile-theme';
+      const systemDark = window.matchMedia?.('(prefers-color-scheme: dark)');
+      let stored = null;
+      try { stored = localStorage.getItem(storageKey); } catch (_) { /* Storage can be unavailable in private or restricted contexts. */ }
+
+      function applyTheme(theme, persist = false) {
+        const isDark = theme === 'dark';
+        root.dataset.theme = isDark ? 'dark' : 'light';
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+        label.textContent = isDark ? 'Dark mode' : 'Light mode';
+        icon.innerHTML = isDark
+          ? '<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"></path>'
+          : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+        metaTheme.setAttribute('content', isDark ? '#121715' : '#f3f3ef');
+        if (persist) { try { localStorage.setItem(storageKey, theme); } catch (_) { /* Theme still works for this page view. */ } }
+      }
+
+      applyTheme(stored === 'light' || stored === 'dark' ? stored : (systemDark?.matches ? 'dark' : 'light'));
+      toggle.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+      systemDark?.addEventListener?.('change', event => {
+        if (!localStorageHasChoice()) applyTheme(event.matches ? 'dark' : 'light');
+      });
+      function localStorageHasChoice() {
+        try { return localStorage.getItem(storageKey) === 'light' || localStorage.getItem(storageKey) === 'dark'; }
+        catch (_) { return false; }
+      }
+    })();
+  </script>
+</body>
+</html>
